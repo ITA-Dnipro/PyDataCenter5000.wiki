@@ -9,14 +9,14 @@
 7. RUN   vagrant destroy -f      This command kills previos VM, if exist
 8. RUN   $env:VAGRANT_VAGRANTFILE = "vagrant/Vagrantfile.web" or .dns or .smtp or .ntp - depends on your server!
 9. RUN   vagrant up   - it set up VM with python 2.6, zlib and setuptools automatically
-10.RUN   vargant ssh   - it connect you to your VM
 
 # Checking if everything works as expected:
-1. Inside VM in terminal RUN  python2 --version   --> Should be output "Python 2.6.9"
-2. RUN   python2   - it opens python 2 interpritator
-3. RUN   import setuptools
-4. RUN   print setuptools.__version__   --> Should be output like "33.1.1"
-5. To quit python interpreter RUN   quit()
-6. Enjoy your VM with Python 2.6 and setuptools ;)
+1.RUN   vargant ssh   - it connect you to your VM
+2. Inside VM in terminal RUN  python2 --version   --> Should be output "Python 2.6.9"
+3. RUN   python2   - it opens python 2 interpritator
+4. RUN   import setuptools
+5. RUN   print setuptools.__version__   --> Should be output like "33.1.1"
+6. To quit python interpreter RUN   quit()
+7. Enjoy your VM with Python 2.6 and setuptools ;)
 
 ![image](https://github.com/user-attachments/assets/e3161d65-197a-4aa1-8aca-d8e02d7f3a18)
