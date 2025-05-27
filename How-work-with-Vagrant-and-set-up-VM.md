@@ -11,7 +11,7 @@
 9. RUN   vagrant up   - it set up VM with python 2.6, zlib and setuptools automatically
 
 # Checking if everything works as expected:
-1.RUN   vargant ssh   - it connect you to your VM
+1. RUN   vargant ssh   - it connect you to your VM
 2. Inside VM in terminal RUN  python2 --version   --> Should be output "Python 2.6.9"
 3. RUN   python2   - it opens python 2 interpritator
 4. RUN   import setuptools
