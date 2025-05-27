@@ -18,4 +18,5 @@
 4. RUN   print setuptools.__version__   --> Should be output like "33.1.1"
 5. To quit python interpreter RUN   quit()
 6. Enjoy your VM with Python 2.6 and setuptools ;)
+
 ![image](https://github.com/user-attachments/assets/e3161d65-197a-4aa1-8aca-d8e02d7f3a18)
