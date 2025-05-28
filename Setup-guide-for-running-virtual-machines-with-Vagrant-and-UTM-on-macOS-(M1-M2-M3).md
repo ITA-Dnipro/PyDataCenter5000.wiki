@@ -1,1 +1,0 @@
-https://naveenrajm7.github.io/vagrant_utm/
