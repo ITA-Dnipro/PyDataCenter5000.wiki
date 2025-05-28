@@ -88,6 +88,25 @@ Use webhook configuration from admin or `.ini`.
 
 ---
 
+### **Task 9: Implement Retry Logic for Agent Communication**
+
+**Type:** `agent`
+Agents should retry sending data if the controller is temporarily unavailable. Add exponential backoff and logging of failures.
+
+**Goal:** Improve fault tolerance in communication.
+
+---
+
+### **Task 10: Add Agent Health Endpoint**
+
+**Type:** `agent + backend`
+Expose an HTTP endpoint on each agent (e.g., `/health`) to return a JSON health snapshot.
+Controller or load balancer can periodically ping it for liveness checks.
+
+**Goal:** Enable easier monitoring and debugging.
+
+---
+
 ## **Sprint 4: Intelligence & Extensibility**
 
 ### **Task 1: Predictive Health (Optional AI module)**
@@ -135,5 +154,56 @@ Use `locust` or `pytest-benchmark`.
 Agents send log snippets to controller for aggregation (stdout, syslog). Store in DB or forward to ELK/Graylog.
 
 ---
+
+### **Task 6: Plugin-Based Monitoring Framework**
+
+**Type:** `agent`
+Refactor the agent to support pluggable monitors (CPU, memory, disk, etc.) using a config file or folder-based plugin architecture.
+
+**Goal:** Allow future extensibility without changing core agent logic.
+
+---
+
+### **Task 7: Multi-Controller Support (HA Mode)**
+
+**Type:** `backend`
+Add ability for agents to be configured with multiple controller URLs (primary/secondary).
+Failover logic should be implemented on the agent side.
+
+**Goal:** Improve resilience and support high availability.
+
+---
+
+### **Task 8: Build Package & Installer for Agent**
+
+**Type:** `agent + deployment`
+Create a `.deb` or `.rpm` package (or zip+install script) to allow users to install the agent easily on new VMs.
+
+**Goal:** Ease real-world deployment and CI integration.
+
+---
+
+### **Task 9: Add Environment Tagging Support**
+
+**Type:** `backend + agent`
+Allow agents to be tagged with metadata:
+
+* `env: staging / prod`
+* `role: db / app / cache`
+
+Useful for filtering in dashboard and alerts.
+
+---
+
+### **Task 10: Remote Agent Upgrade Support**
+
+**Type:** `backend + agent`
+Implement version check in agent status payload. Controller can push an update command if agent version is outdated.
+
+**Goal:** Enable centralized control of updates.
+
+---
+
+
 
 
