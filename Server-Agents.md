@@ -49,7 +49,9 @@ Alternatively, you can create a fully operational agent without a config file. L
 # Here, we use default values for `port` and `processes`. For `interface`, we assume
 # we are on a modern Linux OS.
 agent = DNSAgent(
-    server_name='my_dns_server', interface='enp0s3', controller_url='http://my/controller/url'
+    server_name='my_dns_server',
+    interface='enp0s3',
+    controller_url='http://my/controller/url',
 )
 
 # We now have to set up logging manually.
