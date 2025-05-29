@@ -27,7 +27,7 @@ from agents.smtp import smtp
 # Here, we instantiate an agent using parameters set in the config file above.
 # If needed, we can pass a value to an optional argument `log_path`. By default,
 # logs will be dumped to `agents/smtp/logs` (or `agents/dns/logs` etc.).
-agent = smtp.SMTP.from_config_file(filename='path/to/my/config/file')
+agent = smtp.SMTPAgent.from_config_file(filename='path/to/my/config/file')
 
 # Next, we tell our agent to attempt collection metadata from a server. The metadata
 # includes the OS type, hostname, IP address, uptime, and timestamp.
@@ -46,9 +46,11 @@ agent.status_to_controller(api_key=<...>)
 Alternatively, you can create a fully operational agent without a config file. Let's look at an example of a DNS agent this time:
 
 ```python
+from agents.dns import dns
+
 # Here, we use default values for `port` and `processes`. For `interface`, we assume
 # we are on a modern Linux OS.
-agent = DNSAgent(
+agent = dns.DNSAgent(
     server_name='my_dns_server',
     interface='enp0s3',
     controller_url='http://my/controller/url',
