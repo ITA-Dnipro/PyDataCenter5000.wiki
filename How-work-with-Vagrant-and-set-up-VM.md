@@ -6,7 +6,7 @@
 5. If your IP and mask are different, also change it in "env.rb" file
 6. In terminal go to directory \PyDataCenter5000
 7. RUN vagrant destroy -f This command kills previos VM, if exist
-8. RUN $env:VAGRANT_VAGRANTFILE = "vagrant/Vagrantfile.web" or .dns or .smtp or .ntp - depends on your server!
+8. RUN $env:VAGRANT_VAGRANTFILE = "agents/vagrant/Vagrantfile.web" or .dns or .smtp or .ntp - depends on your server!
 9. RUN vagrant up - it set up VM with python 2.6, zlib and setuptools automatically
 
 # Checking if everything works as expected:
