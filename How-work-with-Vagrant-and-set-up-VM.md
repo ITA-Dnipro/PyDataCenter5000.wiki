@@ -5,7 +5,7 @@
 4. If you are a MacOs user, in the "env.rb", find "ENV_YOUR_SERVER_NAME". For example - "ENV_DNS", and change "ubuntu/jammy64", to "net9/ubuntu-24.04-arm64" if needed. it`s "OS" parameter.
 5. If your IP and mask are different, also change it in "env.rb" file
 
-## Changing encoding for bash script:
+### Changing encoding for bash script:
 In your IDLE open file PyDataCenter5000\agents\scripts\common.sh, find CRLF parameter and change it to LF
 
 ![image](https://github.com/user-attachments/assets/4c93cda3-bae7-49c6-9a5b-532b857b05ce)
