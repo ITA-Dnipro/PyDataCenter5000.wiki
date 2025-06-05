@@ -18,16 +18,16 @@ And ONLY AFTER RESOLVING MERGE CONFLICTS - create a PR.
 Make sure, that your PR pass all tests. You should see GREEN CHECK MARK at the bottom of the page with your PR
 Like this:
 
-<img src="https://github.com/user-attachments/assets/780e5418-7ed2-4c50-b342-78fb722520b9" width="300" />
+<img src="https://github.com/user-attachments/assets/780e5418-7ed2-4c50-b342-78fb722520b9" width="400" />
 
 ### What to do if tests fails?
 Find a red cross. Like this:
 
-![image](https://github.com/user-attachments/assets/b826e907-fe2a-4d56-a142-49b911042e63)
+<img src="https://github.com/user-attachments/assets/b826e907-fe2a-4d56-a142-49b911042e63" width="600" />
 
 Click on it. You should see a new page with test report. Find a red cross here, and read message about mistake
 
-![image](https://github.com/user-attachments/assets/d853ac63-0838-4a92-9580-c6cc1d3a475e)
+<img src="https://github.com/user-attachments/assets/d853ac63-0838-4a92-9580-c6cc1d3a475e" width="600" />
 
 Fix the mistake locally, than push new commits.
 After you see that all tests have passed (green check mark) - write about your PR to discord.
