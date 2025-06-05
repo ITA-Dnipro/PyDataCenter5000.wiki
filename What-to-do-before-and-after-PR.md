@@ -1,4 +1,4 @@
-## Every day, before starting work!
+## Every day, before starting work
 We open our IDLE, in terminal go to PyDataCenter5000 directory, and run this command
 * `git checkout develop` 
 * `git fetch`
