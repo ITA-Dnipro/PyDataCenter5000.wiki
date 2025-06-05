@@ -1,6 +1,7 @@
 # Basic Rules
 
 * **Never push to** `develop`/`main` **!** Always create pull requests.
+* Don't ask for review if unit tests are failing. If they are failing because of bugs in tests themselves - fix tests and comment on that in your commit message.
 
 ## Every day, before starting work
 We open our IDLE, in terminal go to PyDataCenter5000 directory, and run this commands
