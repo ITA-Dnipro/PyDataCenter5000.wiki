@@ -1,5 +1,5 @@
 ## Every day, before starting work
-We open our IDLE, in terminal go to PyDataCenter5000 directory, and run this command
+We open our IDLE, in terminal go to PyDataCenter5000 directory, and run this commands
 * `git checkout develop` 
 * `git fetch`
 * `git pull`
