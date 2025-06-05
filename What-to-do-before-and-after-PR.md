@@ -2,6 +2,9 @@
 
 * **Never push to** `develop`/`main` **!** Always create pull requests.
 * Don't ask for review if unit tests are failing. If they are failing because of bugs in tests themselves - fix tests and comment on that in your commit message.
+* If Codecov is failing, do you understand why? Is there a good reason you're adding something that is not covered with tests? **Don't merge unless your answer to both questions is *YES*.**
+* **Don't merge your branch unless checks succeed** (see above for clarification).
+* Add three reviewers to your pull request: two interns and one mentor.
 
 ## Every day, before starting work
 We open our IDLE, in terminal go to PyDataCenter5000 directory, and run this commands
