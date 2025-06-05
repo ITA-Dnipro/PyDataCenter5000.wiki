@@ -18,7 +18,7 @@ And ONLY AFTER RESOLVING MERGE CONFLICTS - create a PR.
 Make sure, that your PR pass all tests. You should see GREEN CHECK MARK at the bottom of the page with your PR
 Like this:
 
-![image](https://github.com/user-attachments/assets/780e5418-7ed2-4c50-b342-78fb722520b9 | width=100)
+<img src="https://github.com/user-attachments/assets/780e5418-7ed2-4c50-b342-78fb722520b9" width="300" />
 
 ### What to do if tests fails?
 Find a red cross. Like this:
