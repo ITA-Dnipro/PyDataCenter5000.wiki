@@ -1,10 +1,10 @@
 ## Every day, before starting work!
 We open our IDLE, in terminal go to PyDataCenter5000 directory, and run this command
-`git checkout develop` 
-`git fetch`
-`git pull`
-`git checkout YOUR_BRANCH_NAME`
-`git merge develop`
+* `git checkout develop` 
+* `git fetch`
+* `git pull`
+* `git checkout YOUR_BRANCH_NAME`
+* `git merge develop`
 
 Fix merge conflicts in your IDLE, if they appeared.
 These steps pulls all current updates from develop branch and merge them into your branch.
