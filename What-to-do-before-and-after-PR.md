@@ -15,7 +15,7 @@ We open our IDLE, in terminal go to PyDataCenter5000 directory, and run this com
 * `git merge develop`
 
 Fix merge conflicts in your IDLE, if they appeared.
-These steps pulls all current updates from develop branch and merge them into your branch.
+These steps pull all current updates from develop branch and merge them into your branch.
 It helps you to be on the same wavelength with other developers, and help you to prevent huge merge conflicts.
 
 ## Before PR
