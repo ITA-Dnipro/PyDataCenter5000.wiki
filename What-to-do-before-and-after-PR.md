@@ -1,0 +1,33 @@
+## Every day, before starting work!
+We open our IDLE, in terminal go to PyDataCenter5000 directory, and run this command
+`git checkout develop` 
+`git fetch`
+`git pull`
+`git checkout YOUR_BRANCH_NAME`
+`git merge develop`
+
+Fix merge conflicts in your IDLE, if they appeared.
+These steps pulls all current updates from develop branch and merge them into your branch.
+It helps you to be on the same wavelength with other developers, and help you to prevent huge merge conflicts.
+
+## Before PR
+Repeat all the steps from above.
+And ONLY AFTER RESOLVING MERGE CONFLICTS - create a PR.
+
+## When PR is ready
+Make sure, that your PR pass all tests. You should see GREEN CHECK MARK at the bottom of the page with your PR
+Like this:
+
+![image](https://github.com/user-attachments/assets/780e5418-7ed2-4c50-b342-78fb722520b9)
+
+### What to do if tests fails?
+Find a red cross. Like this:
+
+![image](https://github.com/user-attachments/assets/b826e907-fe2a-4d56-a142-49b911042e63)
+
+Click on it. You should see a new page with test report. Find a red cross here, and read message about mistake
+
+![image](https://github.com/user-attachments/assets/d853ac63-0838-4a92-9580-c6cc1d3a475e)
+
+Fix the mistake locally, than push new commits.
+After you see that all tests have passed (green check mark) - write about your PR to discord.
