@@ -69,7 +69,8 @@ agent.collect_server_metadata()
 - **Your agent cannot schedule coroutines - `AgentSupervisor` can.** To schedule asynchronous task, you can use the `AgentSupervisor` interface. It could go like something like this:
 
 ```python
-from agents import DNSAgent, AgentSupervisor  # We could use any other agent for this demo
+from agents import DNSAgent  # We could use any other agent for this demo
+from agents.supervisor import AgentSupervisor
 
 agent = DNSAgent.from_config_file()
 agent.collect_metadata()
