@@ -61,3 +61,13 @@ agent.setup_logging()
 
 agent.collect_server_metadata()
 ```
+
+# Testing
+
+## Integration Tests
+
+Assuming you're in the root of `PyDataCenter5000`, you'd typically run integration tests as follows:
+
+```bash
+python -m pytest -c agents/pytest.ini -m 'integration' --boxed agents
+```
