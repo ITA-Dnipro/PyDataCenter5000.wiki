@@ -62,6 +62,40 @@ agent.setup_logging()
 agent.collect_server_metadata()
 ```
 
+# Running Agent Tasks in an Event Loop Using `shrapnel`
+
+- To be able to run agent tasks asynchronously, you must install `shrapnel`. To that end, I've **updated out install script `install-dependencies.sh` with respective installation logic**. The script has been tested on a x86-64 VM running Ubuntu 20.04 and in Docker with Ubuntu 18.04. When running the install script - manually or via Vagrant - you must set environmental variable `INSTALL_CORO` to `true`. 
+- In case `shrapnel` is not installed, **agent interface remains unchanged and should run as before**.
+- **Your agent cannot schedule coroutines - `AgentSupervisor` can.** To schedule asynchronous task, you can use the `AgentSupervisor` interface. It could go like something like this:
+
+```python
+from agents import DNSAgent, AgentSupervisor  # We could use any other agent for this demo
+
+agent = DNSAgent.from_config_file()
+agent.collect_metadata()
+
+supervisor = AgentSupervisor(agent)  # supervisor is always bound to an agent
+
+# Assume we have callables fetch_command and execute_command that are based upon the agent
+# basic functionality and implement sending a GET request to controller and, if command is received,
+# adding it to agent's command queue. execute_command waits for commands to appear in the
+# queue and then attempts to execute them on the server.
+supervisor.schedule(fetch_command, interval=5, credentials=credentials)
+supervisor.schedule(execute_command, interval=5, timeout=2)
+
+supervisor.schedule_exit()
+
+supervisor.start()
+```
+Note the `interval` and `timeout` arguments in `supervisor.schedule`. `interval` defines for how long the coroutine yields control to the event loop between attempting to execute the task. If it does not yield at all - that's bad. Your event loop might get blocked by this coroutine running non-stop. `timeout` argument is also pretty important and useful. To increase efficiency of your program, you may want to schedule some tasks with timeout. If their coroutines fail to return within the allocated time interval, the timeout will be logged, and the coroutine will be forced to yield control.
+
+`supervisor.schedule_exit` is also a coroutine, although you can't have it execute custom tasks. Its responsibility is to periodically check whether supervisor still has some coroutines scheduled and if not, terminate the event loop.
+
+Finally, `supervisor.start` starts the event loop.
+- `AgentSupervisor` has its own coroutine queue that you can access at `supervisor.coros`. It is used to keep track of active tasks. Each coroutine is responsible for unscheduling its own task.
+- Note that `supervisor.schedule` has an optional argument `weak` whose default value is `False`. By analogy with weak references in Python, weak coroutines are not tracked by the supervisor, i.e., do not block the termination of the event loop. Use this flag with care.
+- Agents now also contain a `shrapnel` object used to keep track of pending controller commands - `queue` (of type `coro.event_queue`). This is a C-based timestamped event queue. However, if you wish to use agents without `coro` - it is a possibility. `queue`  is implemented using lazy import of `coro`.
+
 # Testing
 
 ## Integration Tests
