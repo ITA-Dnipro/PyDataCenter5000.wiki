@@ -106,3 +106,21 @@ Assuming you're in the root of `PyDataCenter5000`, you'd typically run integrati
 ```bash
 python -m pytest -c agents/pytest.ini -m 'integration' --boxed agents
 ```
+
+
+## Testing Agents with Coverage Inside VM
+
+Run the following command to test agents with coverage and display missing lines inline in the terminal:
+
+```bash
+python -m pytest --cov=agents --cov-report=term-missing agents/tests/
+```
+
+Run the following command to generate an HTML coverage report:
+
+```bash
+python -m pytest --cov=agents --cov-report=html agents/tests/
+```
+
+The HTML report is saved in the _agents/htmlcov_ directory. The directory is available on the local machine; open any of the .html files in a browser to view the report.
+
