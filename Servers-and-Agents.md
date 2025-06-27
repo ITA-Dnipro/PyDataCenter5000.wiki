@@ -108,19 +108,29 @@ python -m pytest -c agents/pytest.ini -m 'integration' --boxed agents
 ```
 
 
-## Testing Agents with Coverage Inside VM
 
-Run the following command to test agents with coverage and display missing lines inline in the terminal:
+## Running Agents tests with and without Coverage
+
+The provided commands will run tests while excluding those marked with coro.
+
+Run the following command to test `agents_infra` with coverage and display missing lines inline in the terminal:
 
 ```bash
-python -m pytest --cov=agents --cov-report=term-missing agents/tests/
+python -m pytest -m 'not coro' --cov=agents_infra --cov-report=term-missing agents_infra
 ```
 
 Run the following command to generate an HTML coverage report:
 
 ```bash
-python -m pytest --cov=agents --cov-report=html agents/tests/
+python -m pytest -m 'not coro' --cov=agents_infra --cov-report=html agents_infra
 ```
 
-The HTML report is saved in the _agents/htmlcov_ directory. The directory is available on the local machine; open any of the .html files in a browser to view the report.
+The HTML report is saved in the `agents_infra/htmlcov` directory. The directory is available on the local machine; open any of the `.html` files in a browser to view the report.
 
+To run tests without coverage:
+
+```bash
+python -m pytest -m 'not coro' agents_infra
+```
+
+This runs the test suite without generating any coverage data.
