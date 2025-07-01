@@ -13,13 +13,13 @@ In your IDLE open file PyDataCenter5000\agents\scripts\common.sh, find CRLF para
 
 6. In terminal go to directory \PyDataCenter5000
 7. RUN vagrant destroy -f This command kills previos VM, if exist
-8. RUN $env:VAGRANT_VAGRANTFILE = "agents/vagrant/Vagrantfile.web" or .dns or .smtp or .ntp - depends on your server!
+8. RUN $env:VAGRANT_VAGRANTFILE = "agents_infra/vagrant/Vagrantfile_web" or _dns or _smtp or _ntp - depends on your server!
 9. RUN vagrant up - it set up VM with python 2.6, zlib and setuptools automatically
 
 # Checking if everything works as expected:
 1. RUN vargant ssh - it connect you to your VM
-2. Inside VM in terminal RUN python2 --version --> Should be output "Python 2.6.9"
-3. RUN python2 - it opens python 2 interpritator
+2. Inside VM in terminal RUN python --version --> Should be output "Python 2.6.9"
+3. RUN python - it opens python 2 interpritator
 4. RUN import setuptools
 5. RUN print setuptools.version --> Should be output like "33.1.1"
 6. To quit python interpreter RUN quit()
